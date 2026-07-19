@@ -6,7 +6,7 @@ import goldenDataGrid from '../assets/Golden_data_grid_traveling_highway_2026071
 import robotFinger from '../assets/Robot_finger_touching_mahogany_s…_202607190043.mp4'
 import parchmentPage from '../assets/Robot_turning_parchment_page_1080p_202607190044.mp4'
 import libraryPatrol from '../assets/Robots_patrolling_mahogany_library_1080p_202607190044.mp4'
-import { RoamingBot, TravelingBot } from './RoamingBot'
+import { RoamingBot } from './RoamingBot'
 import ThemeToggle from './ThemeToggle'
 import { GITHUB_USERNAME, siteContent, type FeaturedProject } from '../content/siteContent'
 
@@ -31,9 +31,9 @@ type RepoStatus = 'idle' | 'loading' | 'loaded' | 'error'
 const heroVideos = [
   { src: cinematicTransition, label: 'Cinematic transition' },
   { src: goldenDataGrid, label: 'Golden data grid' },
-  { src: robotFinger, label: 'Robot finger interface' },
   { src: parchmentPage, label: 'Parchment page' },
   { src: libraryPatrol, label: 'Robots patrolling the library' },
+  { src: robotFinger, label: 'Robot finger interface' }
 ]
 
 function GitHubMark() {
@@ -106,8 +106,8 @@ function HeroVideoBackground() {
         onEnded={() => setActiveVideo((current) => (current + 1) % heroVideos.length)}
         onError={() => setVideoUnavailable(true)}
       />
-      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,11,20,.96)_0%,rgba(7,11,20,.7)_47%,rgba(7,11,20,.82)_100%)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,20,.32)_0%,rgba(7,11,20,.18)_48%,rgba(7,11,20,1)_100%)]" />
+      <div className="hero-video-shade absolute inset-0" />
+      <div className="hero-video-vignette absolute inset-0" />
     </div>
   )
 }
@@ -138,7 +138,7 @@ function Hero({ heroContentRef, focusCardRef }: { heroContentRef: RefObject<HTML
             </div>
           </div>
           <div className="relative border border-line bg-panel/90 p-7 backdrop-blur-[2px]">
-            <div ref={focusCardRef} className="relative -mx-7 -mt-7 h-14 overflow-hidden border-b border-line"><RoamingBot variant="sitter" containerRef={focusCardRef} size={24} padding={8} /><div className="absolute inset-x-0 top-0 h-px scanline" /></div>
+            <div ref={focusCardRef} className="relative -mx-7 -mt-7 h-14 overflow-hidden border-b border-line"><div className="absolute inset-x-0 top-0 h-px scanline" /></div>
             <p className="mt-6 font-mono text-xs tracking-[.14em] text-cloud/45">{focus.label}</p>
             <div className="my-6 h-px bg-line" />
             <div className="space-y-7">{focus.items.map((item) => <div key={item.title}><p className="text-base font-semibold">{item.title}</p><p className="mt-2 text-sm leading-6 text-cloud/60">{item.description}</p></div>)}</div>
@@ -154,6 +154,7 @@ function SelectedWork({ workRef, projects, repoStatus }: { workRef: RefObject<HT
   const { work } = siteContent
   return (
     <section id="work" ref={workRef} className="relative border-y border-line bg-[color-mix(in_srgb,var(--color-night)_94%,var(--color-electric))]">
+      <RoamingBot variant="walker" containerRef={workRef} size={42} padding={20} startInSky />
       <div className="reveal mx-auto max-w-6xl px-6 py-20 lg:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div><p className="font-mono text-[10px] tracking-[.14em] text-signal">{work.eyebrow}</p><h2 className="mt-3 text-3xl font-bold tracking-[-.05em] sm:text-4xl">{work.heading}</h2></div>
@@ -189,7 +190,7 @@ function ContactFooter({ footerRef, copied, copyEmail }: { footerRef: RefObject<
   const { contact } = siteContent
   return (
     <footer id="contact" ref={footerRef} className="relative border-t border-line bg-panel">
-      <RoamingBot variant="scanner" containerRef={footerRef} size={28} />
+      <RoamingBot variant="scanner" containerRef={footerRef} size={38} />
       <div className="reveal mx-auto flex max-w-6xl flex-col justify-between gap-12 px-6 py-16 lg:flex-row lg:items-end lg:px-8">
         <div><p className="font-mono text-[10px] tracking-[.14em] text-signal">{contact.eyebrow}</p><h2 className="mt-4 max-w-2xl text-4xl font-bold leading-[.98] tracking-[-.06em] sm:text-6xl">{contact.heading}</h2></div>
         <div className="flex flex-col gap-3">
@@ -214,7 +215,6 @@ export default function PortfolioPage({ mainRef, heroContentRef, focusCardRef, w
 }) {
   return (
     <main ref={mainRef} className="relative min-h-screen bg-night text-cloud">
-      <TravelingBot mainRef={mainRef} homeRef={heroContentRef} destinationRef={workRef} size={34} />
       <Hero heroContentRef={heroContentRef} focusCardRef={focusCardRef} />
       <SelectedWork workRef={workRef} projects={projects} repoStatus={repoStatus} />
       <AboutSection />

@@ -60,7 +60,13 @@ body { background: var(--color-night); color: var(--color-cloud); transition: ba
     linear-gradient(to bottom, transparent 55%, var(--fade-to-bg) 100%);
 }
 .hero-video-layer { z-index: 0; pointer-events: none; }
-.hero-video { opacity: .34; filter: saturate(.78) contrast(1.08); }
+.hero-video { opacity: .52; filter: saturate(.78) contrast(1.08); }
+.hero-video-shade {
+  background: linear-gradient(90deg, rgba(7,11,20,.76) 0%, rgba(7,11,20,.34) 47%, rgba(7,11,20,.56) 100%);
+}
+.hero-video-vignette {
+  background: linear-gradient(180deg, rgba(7,11,20,.16) 0%, rgba(7,11,20,.08) 48%, rgba(7,11,20,.78) 100%);
+}
 .hero-video-layer + * { position: relative; z-index: 1; }
 
 .text-glow-gradient {
@@ -81,7 +87,7 @@ body { background: var(--color-night); color: var(--color-cloud); transition: ba
 
 @keyframes hero-video-in {
   from { opacity: 0; }
-  to { opacity: .34; }
+  to { opacity: .52; }
 }
 .hero-video { animation: hero-video-in 900ms ease both; }
 
@@ -134,6 +140,13 @@ body { background: var(--color-night); color: var(--color-cloud); transition: ba
 .bot svg { display: block; filter: drop-shadow(0 0 6px var(--bot-glow)); }
 
 .bot-roam { position: absolute; z-index: 10; pointer-events: none; }
+.bot-flight {
+  position: relative;
+  display: inline-block;
+  animation: bot-flight-float 3.4s ease-in-out infinite;
+}
+.jetpack-rig { filter: drop-shadow(0 0 4px var(--bot-glow)); }
+.jetpack-flame { transform-origin: 2px 12px; animation: bot-jetpack-thrust .28s ease-in-out infinite alternate; }
 
 @keyframes bot-frames { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
 .bot-anim .frame-a { animation: bot-frames .62s steps(1) infinite; }
@@ -146,6 +159,15 @@ body { background: var(--color-night); color: var(--color-cloud); transition: ba
 
 @keyframes bot-ping { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 .bot .antenna-tip { animation: bot-ping 1.6s ease-in-out infinite; }
+
+@keyframes bot-flight-float {
+  0%, 100% { transform: translateY(1px) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+@keyframes bot-jetpack-thrust {
+  from { opacity: .55; transform: scaleY(.65); }
+  to { opacity: 1; transform: scaleY(1.2); }
+}
 
 @keyframes bot-scan-pulse { 0%, 80%, 100% { opacity: 0; } 86%, 94% { opacity: .85; } }
 .bot .scan-beam { animation: bot-scan-pulse 5.2s ease-in-out infinite; }
@@ -172,7 +194,7 @@ body { background: var(--color-night); color: var(--color-cloud); transition: ba
   .animate-rise, .pulse-dot,
   .hero-video,
   .bot-anim .frame-a, .bot-anim .frame-b, .bot .eyes, .bot .antenna-tip, .bot .scan-beam,
-  .bot-hop-wrap.is-jumping, .bot-hop-wrap.is-big-jump { animation: none; }
+  .bot-hop-wrap.is-jumping, .bot-hop-wrap.is-big-jump, .bot-flight, .jetpack-flame { animation: none; }
   .bot-roam { transition: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .card-lift, .portrait-frame, .portrait-frame img, .button-glow { transition: none; }

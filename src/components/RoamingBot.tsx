@@ -24,24 +24,49 @@ function pickPoint(bounds: { left: number; top: number; width: number; height: n
   return { x: bounds.left + randomIn(padding, maxX), y: bounds.top + randomIn(padding, maxY) }
 }
 
+function pickInitialPoint(bounds: { left: number; top: number; width: number; height: number }, size: number, padding: number, startInSky: boolean): Pos {
+  if (!startInSky) return pickPoint(bounds, size, padding)
+  const maxX = Math.max(padding, bounds.width - padding - size)
+  const skyHeight = Math.max(padding, Math.min(bounds.height - padding - size, 110))
+  return { x: bounds.left + randomIn(padding, maxX), y: bounds.top + randomIn(padding, skyHeight) }
+}
+
+function clamp(value: number, min: number, max: number) {
+  return Math.min(Math.max(value, min), max)
+}
+
+function pickNearbyPoint(bounds: { left: number; top: number; width: number; height: number }, size: number, padding: number, current?: Pos): Pos {
+  if (!current) return pickPoint(bounds, size, padding)
+  const minX = bounds.left + padding
+  const maxX = Math.max(minX, bounds.left + bounds.width - padding - size)
+  const minY = bounds.top + padding
+  const maxY = Math.max(minY, bounds.top + bounds.height - padding - size)
+  const horizontalDrift = Math.max(60, Math.min(220, bounds.width * .22))
+  const verticalDrift = Math.max(30, Math.min(100, bounds.height * .2))
+  return {
+    x: clamp(current.x + randomIn(-horizontalDrift, horizontalDrift), minX, maxX),
+    y: clamp(current.y + randomIn(-verticalDrift, verticalDrift), minY, maxY),
+  }
+}
+
 /** A bot that wanders freely (with occasional little hops) inside its parent container. */
 export function RoamingBot({
   variant,
   containerRef,
   size = 30,
   padding = 14,
+  startInSky = false,
   className = '',
 }: {
   variant: Variant
   containerRef: RefObject<HTMLElement | null>
   size?: number
   padding?: number
+  startInSky?: boolean
   className?: string
 }) {
   const [pos, setPos] = useState<Pos | null>(null)
   const [facing, setFacing] = useState<1 | -1>(1)
-  const [moving, setMoving] = useState(false)
-  const [jumping, setJumping] = useState(false)
   const timers = useRef<number[]>([])
 
   useEffect(() => {
@@ -50,42 +75,40 @@ export function RoamingBot({
     // RoamingBot is rendered as a direct child of its positioned container,
     // so it roams relative to that container's own content box (0,0 origin).
     const selfBounds = () => ({ left: 0, top: 0, width: container.clientWidth, height: container.clientHeight })
-    const settle = () => setPos((prev) => prev ?? pickPoint(selfBounds(), size, padding))
+    const settle = () => setPos((prev) => prev ?? pickInitialPoint(selfBounds(), size, padding, startInSky))
     settle()
     if (reducedMotion()) return
 
     const clearTimers = () => { timers.current.forEach((t) => window.clearTimeout(t)); timers.current = [] }
 
-    const hop = () => {
-      const next = pickPoint(selfBounds(), size, padding)
-      setPos((prev) => { if (prev) setFacing(next.x >= prev.x ? 1 : -1); return next })
-      setMoving(true)
-      setJumping(true)
-      timers.current.push(window.setTimeout(() => setJumping(false), 620))
-      timers.current.push(window.setTimeout(() => setMoving(false), 1250))
-      timers.current.push(window.setTimeout(hop, randomIn(2200, 4400)))
+    const fly = () => {
+      setPos((prev) => {
+        const next = pickNearbyPoint(selfBounds(), size, padding, prev ?? undefined)
+        if (prev) setFacing(next.x >= prev.x ? 1 : -1)
+        return next
+      })
+      timers.current.push(window.setTimeout(fly, randomIn(7600, 9200)))
     }
-    timers.current.push(window.setTimeout(hop, randomIn(1200, 2600)))
+    timers.current.push(window.setTimeout(fly, randomIn(1800, 3000)))
     return clearTimers
-  }, [containerRef, size, padding])
+  }, [containerRef, size, padding, startInSky])
 
   if (!pos) return null
 
   return (
-    <span className={`bot-roam ${className}`} style={{ left: pos.x, top: pos.y, transition: 'left 2.2s ease-in-out, top 2.2s ease-in-out' }}>
+    <span className={`bot-roam ${className}`} style={{ left: pos.x, top: pos.y, transition: 'left 8.2s linear, top 8.2s linear' }}>
+      <span className="bot-flight">
       <span style={{ display: 'inline-block', transform: `scaleX(${facing})` }}>
-        <span className={`bot-hop-wrap${jumping ? ' is-jumping' : ''}`}>
-          <PixelBot variant={variant} size={size} animated={moving} />
-        </span>
+        <PixelBot variant={variant} size={size} animated flying />
+      </span>
       </span>
     </span>
   )
 }
 
 /**
- * The walker robot: idles near the hero, then once the page is scrolled past
- * its midpoint, jumps down into the "recent builds" section and roams there
- * for good (one-way trip, never returns).
+ * The walker robot stays in the lower work section and roams there as the
+ * page reaches its midpoint. It never returns to the hero/video area.
  */
 export function TravelingBot({
   mainRef,
@@ -101,10 +124,6 @@ export function TravelingBot({
   const [phase, setPhase] = useState<'home' | 'gone'>('home')
   const [pos, setPos] = useState<Pos | null>(null)
   const [facing, setFacing] = useState<1 | -1>(1)
-  const [moving, setMoving] = useState(false)
-  const [jumping, setJumping] = useState(false)
-  const [bigJump, setBigJump] = useState(false)
-  const phaseRef = useRef(phase)
   const timers = useRef<number[]>([])
   const padding = 16
 
@@ -127,38 +146,21 @@ export function TravelingBot({
   }, [mainRef, homeRef, size])
 
   useEffect(() => {
-    const wasHome = phaseRef.current === 'home'
-    phaseRef.current = phase
-    const root = mainRef.current
-    const dest = destinationRef.current
-    if (phase !== 'gone' || !wasHome || !root || !dest) return
-
-    const target = pickPoint(boundsOf(dest, root), size, padding)
-    setPos((prev) => { if (prev) setFacing(target.x >= prev.x ? 1 : -1); return target })
-    if (reducedMotion()) return
-    setBigJump(true)
-    setMoving(true)
-    window.setTimeout(() => setBigJump(false), 1150)
-    window.setTimeout(() => setMoving(false), 1300)
-  }, [phase, mainRef, destinationRef, size])
-
-  useEffect(() => {
     if (phase !== 'gone' || reducedMotion()) return
     const root = mainRef.current
     const dest = destinationRef.current
     if (!root || !dest) return
 
     const clearTimers = () => { timers.current.forEach((t) => window.clearTimeout(t)); timers.current = [] }
-    const roam = () => {
-      const next = pickPoint(boundsOf(dest, root), size, padding)
-      setPos((prev) => { if (prev) setFacing(next.x >= prev.x ? 1 : -1); return next })
-      setMoving(true)
-      setJumping(true)
-      timers.current.push(window.setTimeout(() => setJumping(false), 620))
-      timers.current.push(window.setTimeout(() => setMoving(false), 1250))
-      timers.current.push(window.setTimeout(roam, randomIn(2400, 4800)))
+    const fly = () => {
+      setPos((prev) => {
+        const next = pickNearbyPoint(boundsOf(dest, root), size, padding, prev ?? undefined)
+        if (prev) setFacing(next.x >= prev.x ? 1 : -1)
+        return next
+      })
+      timers.current.push(window.setTimeout(fly, randomIn(7600, 9200)))
     }
-    timers.current.push(window.setTimeout(roam, randomIn(1800, 2600)))
+    timers.current.push(window.setTimeout(fly, randomIn(1800, 3000)))
     return clearTimers
   }, [phase, mainRef, destinationRef, size])
 
@@ -170,15 +172,13 @@ export function TravelingBot({
       style={{
         left: pos.x,
         top: pos.y,
-        transition: bigJump
-          ? 'left 1.1s cubic-bezier(.22,1,.36,1), top 1.1s cubic-bezier(.22,1,.36,1)'
-          : 'left 2.4s ease-in-out, top 2.4s ease-in-out',
+        transition: 'left 8.2s linear, top 8.2s linear',
       }}
     >
+      <span className="bot-flight">
       <span style={{ display: 'inline-block', transform: `scaleX(${facing})` }}>
-        <span className={`bot-hop-wrap${bigJump ? ' is-big-jump' : jumping ? ' is-jumping' : ''}`}>
-          <PixelBot variant="walker" size={size} animated={moving} />
-        </span>
+        <PixelBot variant="walker" size={size} animated flying />
+      </span>
       </span>
     </span>
   )

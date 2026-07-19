@@ -39,6 +39,32 @@ const SITTER_B: Rows = [...HEAD, ...LEGS_SHUFFLE]
 const SCANNER_A: Rows = [...HEAD, ...LEGS_WIDE]
 const SCANNER_B: Rows = [...HEAD, ...LEGS_NARROW]
 
+const FLYING_A: Rows = [
+  '........A........',
+  '........D........',
+  '......LGGGG......',
+  '.....GVVVVVG.....',
+  '.....GVEVVVG.....',
+  '.....GVVVVVG.....',
+  '......GGGG.......',
+  '....GGLLGG.......',
+  '....GGDDGG.......',
+  '....GGLLGG.......',
+  '.....GGGGG.......',
+  '.....G...G.......',
+  '....GG...GG......',
+  '....GG...GG......',
+  '.....G...G.......',
+  '.....G...G.......',
+]
+const FLYING_B: Rows = [
+  ...FLYING_A.slice(0, 12),
+  '....GG..GG......',
+  '....GG...G......',
+  '.....G...G......',
+  '.....G...G......',
+]
+
 const VARIANTS = {
   walker: { frames: [WALKER_A, WALKER_B], palette: PALETTES.walker, beam: false },
   sitter: { frames: [SITTER_A, SITTER_B], palette: PALETTES.sitter, beam: false },
@@ -78,19 +104,33 @@ export default function PixelBot({
   variant,
   size = 32,
   animated = true,
+  flying = false,
   className = '',
 }: {
   variant: keyof typeof VARIANTS
   size?: number
   animated?: boolean
+  flying?: boolean
   className?: string
 }) {
-  const { frames, palette, beam } = VARIANTS[variant]
+  const { palette, beam } = VARIANTS[variant]
+  const frames = flying ? [FLYING_A, FLYING_B] : VARIANTS[variant].frames
   const rowCount = frames[0].length
   const cols = frames[0][0].length
   return (
     <span className={`bot ${animated ? 'bot-anim' : 'bot-idle'} ${className}`} aria-hidden="true">
       <svg width={size} height={(size / cols) * rowCount} viewBox={`0 0 ${cols} ${rowCount}`} shapeRendering="crispEdges" style={{ overflow: 'visible' }}>
+        {flying && (
+          <g className="jetpack-rig">
+            <rect x="1" y="7" width="2" height="5" fill={palette.dark} />
+            <rect x="1" y="7" width="1" height="4" fill={palette.light} />
+            <rect x="3" y="8" width="1" height="3" fill={palette.base} />
+            <g className="jetpack-flame">
+              <rect x="1" y="12" width="2" height="2" fill={palette.base} />
+              <rect x="1.5" y="14" width="1" height="2" fill={palette.light} />
+            </g>
+          </g>
+        )}
         <Frame rows={frames[0]} palette={palette} frameClass="frame-a" />
         <Frame rows={frames[1]} palette={palette} frameClass="frame-b" />
         {beam && (
