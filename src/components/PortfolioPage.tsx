@@ -1,6 +1,11 @@
-import type { RefObject } from 'react'
+import { useState, type RefObject } from 'react'
 import portrait from '../imports/thompson.4167_2_.jpg'
 import resume from '../imports/LukeThompson_Resume.pdf'
+import cinematicTransition from '../assets/Cinematic_transition_video_data_…_202607190103.mp4'
+import goldenDataGrid from '../assets/Golden_data_grid_traveling_highway_202607190044.mp4'
+import robotFinger from '../assets/Robot_finger_touching_mahogany_s…_202607190043.mp4'
+import parchmentPage from '../assets/Robot_turning_parchment_page_1080p_202607190044.mp4'
+import libraryPatrol from '../assets/Robots_patrolling_mahogany_library_1080p_202607190044.mp4'
 import { RoamingBot, TravelingBot } from './RoamingBot'
 import ThemeToggle from './ThemeToggle'
 import { GITHUB_USERNAME, siteContent, type FeaturedProject } from '../content/siteContent'
@@ -22,6 +27,14 @@ type DisplayProject = Omit<Repo, 'id' | 'html_url' | 'stargazers_count'> & {
 }
 
 type RepoStatus = 'idle' | 'loading' | 'loaded' | 'error'
+
+const heroVideos = [
+  { src: cinematicTransition, label: 'Cinematic transition' },
+  { src: goldenDataGrid, label: 'Golden data grid' },
+  { src: robotFinger, label: 'Robot finger interface' },
+  { src: parchmentPage, label: 'Parchment page' },
+  { src: libraryPatrol, label: 'Robots patrolling the library' },
+]
 
 function GitHubMark() {
   return (
@@ -73,37 +86,66 @@ function Header() {
   )
 }
 
+function HeroVideoBackground() {
+  const [activeVideo, setActiveVideo] = useState(0)
+  const [videoUnavailable, setVideoUnavailable] = useState(false)
+  const video = heroVideos[activeVideo]
+
+  if (videoUnavailable) return null
+
+  return (
+    <div className="hero-video-layer absolute inset-0" aria-hidden="true">
+      <video
+        key={video.src}
+        className="hero-video absolute inset-0 h-full w-full object-cover"
+        src={video.src}
+        autoPlay
+        muted
+        playsInline
+        preload="metadata"
+        onEnded={() => setActiveVideo((current) => (current + 1) % heroVideos.length)}
+        onError={() => setVideoUnavailable(true)}
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,11,20,.96)_0%,rgba(7,11,20,.7)_47%,rgba(7,11,20,.82)_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,20,.32)_0%,rgba(7,11,20,.18)_48%,rgba(7,11,20,1)_100%)]" />
+    </div>
+  )
+}
+
 function Hero({ heroContentRef, focusCardRef }: { heroContentRef: RefObject<HTMLDivElement | null>; focusCardRef: RefObject<HTMLDivElement | null> }) {
   const { hero, focus } = siteContent
   return (
-    <div className="cyber-grid">
-      <Header />
-      <section id="top" className="mx-auto grid max-w-6xl gap-12 px-6 pb-20 pt-20 lg:grid-cols-[1.3fr_.7fr] lg:px-8 lg:pb-28 lg:pt-28">
-        <div className="sr-only">{hero.screenReaderDescription}</div>
-        <div ref={heroContentRef} className="relative animate-rise">
-          <div className="mb-8 flex items-center gap-3 font-mono text-[11px] tracking-[.14em] text-signal"><span className="pulse-dot h-2 w-2 rounded-full bg-signal" />{hero.availability}</div>
-          <h1 className="max-w-3xl text-5xl font-extrabold leading-[.95] tracking-[-.065em] text-cloud sm:text-7xl">{hero.headingLead} <span className="text-glow-gradient">{hero.headingAccent}</span></h1>
-          <p className="mt-8 max-w-xl text-base leading-7 text-cloud/65">
-            {hero.description.beforeInformation}
-            <span className="text-glow-gradient font-semibold">{hero.description.information}</span>
-            {hero.description.betweenHighlights}
-            <span className="text-glow-gradient font-semibold">{hero.description.llms}</span>
-            {hero.description.afterLlms}
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#work" className="bg-signal px-5 py-3 text-xs font-bold tracking-[.04em] text-night hover:bg-cloud">{hero.viewProjects}</a>
-            <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noreferrer" className="button-glow inline-flex items-center gap-2 border border-line px-5 py-3 text-xs font-semibold hover:border-electric"><GitHubMark />{hero.github}</a>
-            <a href={resume} download="LukeThompson_Resume.pdf" className="inline-flex items-center gap-2 border border-line px-5 py-3 text-xs font-semibold hover:border-signal hover:text-signal">{hero.resume}</a>
+    <div className="cyber-grid relative isolate overflow-hidden">
+      <HeroVideoBackground />
+      <div className="relative z-10">
+        <Header />
+        <section id="top" className="mx-auto grid max-w-6xl gap-12 px-6 pb-20 pt-20 lg:grid-cols-[1.3fr_.7fr] lg:px-8 lg:pb-28 lg:pt-28">
+          <div className="sr-only">{hero.screenReaderDescription}</div>
+          <div ref={heroContentRef} className="relative animate-rise">
+            <div className="mb-8 flex items-center gap-3 font-mono text-[11px] tracking-[.14em] text-signal"><span className="pulse-dot h-2 w-2 rounded-full bg-signal" />{hero.availability}</div>
+            <h1 className="max-w-3xl text-5xl font-extrabold leading-[.95] tracking-[-.065em] text-cloud sm:text-7xl">{hero.headingLead} <span className="text-glow-gradient">{hero.headingAccent}</span></h1>
+            <p className="mt-8 max-w-xl text-base leading-7 text-cloud/65">
+              {hero.description.beforeInformation}
+              <span className="text-glow-gradient font-semibold">{hero.description.information}</span>
+              {hero.description.betweenHighlights}
+              <span className="text-glow-gradient font-semibold">{hero.description.llms}</span>
+              {hero.description.afterLlms}
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <a href="#work" className="bg-signal px-5 py-3 text-xs font-bold tracking-[.04em] text-night hover:bg-cloud">{hero.viewProjects}</a>
+              <a href={`https://github.com/${GITHUB_USERNAME}`} target="_blank" rel="noreferrer" className="button-glow inline-flex items-center gap-2 border border-line px-5 py-3 text-xs font-semibold hover:border-electric"><GitHubMark />{hero.github}</a>
+              <a href={resume} download="LukeThompson_Resume.pdf" className="inline-flex items-center gap-2 border border-line px-5 py-3 text-xs font-semibold hover:border-signal hover:text-signal">{hero.resume}</a>
+            </div>
           </div>
-        </div>
-        <div className="relative border border-line bg-panel p-7">
-          <div ref={focusCardRef} className="relative -mx-7 -mt-7 h-14 overflow-hidden border-b border-line"><RoamingBot variant="sitter" containerRef={focusCardRef} size={24} padding={8} /><div className="absolute inset-x-0 top-0 h-px scanline" /></div>
-          <p className="mt-6 font-mono text-xs tracking-[.14em] text-cloud/45">{focus.label}</p>
-          <div className="my-6 h-px bg-line" />
-          <div className="space-y-7">{focus.items.map((item) => <div key={item.title}><p className="text-base font-semibold">{item.title}</p><p className="mt-2 text-sm leading-6 text-cloud/60">{item.description}</p></div>)}</div>
-          <div className="mt-10 flex justify-between border-t border-line pt-4 font-mono text-[10px] tracking-[.1em] text-cloud/45"><span>{focus.location}</span><span>{focus.availability}</span></div>
-        </div>
-      </section>
+          <div className="relative border border-line bg-panel/90 p-7 backdrop-blur-[2px]">
+            <div ref={focusCardRef} className="relative -mx-7 -mt-7 h-14 overflow-hidden border-b border-line"><RoamingBot variant="sitter" containerRef={focusCardRef} size={24} padding={8} /><div className="absolute inset-x-0 top-0 h-px scanline" /></div>
+            <p className="mt-6 font-mono text-xs tracking-[.14em] text-cloud/45">{focus.label}</p>
+            <div className="my-6 h-px bg-line" />
+            <div className="space-y-7">{focus.items.map((item) => <div key={item.title}><p className="text-base font-semibold">{item.title}</p><p className="mt-2 text-sm leading-6 text-cloud/60">{item.description}</p></div>)}</div>
+            <div className="mt-10 flex justify-between border-t border-line pt-4 font-mono text-[10px] tracking-[.1em] text-cloud/45"><span>{focus.location}</span><span>{focus.availability}</span></div>
+          </div>
+        </section>
+      </div>
     </div>
   )
 }

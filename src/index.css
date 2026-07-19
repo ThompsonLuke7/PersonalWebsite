@@ -59,7 +59,9 @@ body { background: var(--color-night); color: var(--color-cloud); transition: ba
     radial-gradient(ellipse 45% 40% at 82% 18%, var(--glow-blue), transparent 70%),
     linear-gradient(to bottom, transparent 55%, var(--fade-to-bg) 100%);
 }
-.cyber-grid > * { position: relative; }
+.hero-video-layer { z-index: 0; pointer-events: none; }
+.hero-video { opacity: .34; filter: saturate(.78) contrast(1.08); }
+.hero-video-layer + * { position: relative; z-index: 1; }
 
 .text-glow-gradient {
   background: linear-gradient(100deg, var(--color-signal) 10%, var(--color-electric) 90%);
@@ -76,6 +78,12 @@ body { background: var(--color-night); color: var(--color-cloud); transition: ba
   to { opacity: 1; transform: translateY(0); }
 }
 .animate-rise { animation: rise-in 700ms cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes hero-video-in {
+  from { opacity: 0; }
+  to { opacity: .34; }
+}
+.hero-video { animation: hero-video-in 900ms ease both; }
 
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms cubic-bezier(.2,.8,.2,1), transform 700ms cubic-bezier(.2,.8,.2,1); }
 .reveal.is-visible { opacity: 1; transform: none; }
@@ -162,6 +170,7 @@ body { background: var(--color-night); color: var(--color-cloud); transition: ba
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-rise, .pulse-dot,
+  .hero-video,
   .bot-anim .frame-a, .bot-anim .frame-b, .bot .eyes, .bot .antenna-tip, .bot .scan-beam,
   .bot-hop-wrap.is-jumping, .bot-hop-wrap.is-big-jump { animation: none; }
   .bot-roam { transition: none !important; }
@@ -169,4 +178,5 @@ body { background: var(--color-night); color: var(--color-cloud); transition: ba
   .card-lift, .portrait-frame, .portrait-frame img, .button-glow { transition: none; }
   .portrait-frame:hover { transform: none; }
   .bot-anim .frame-b { opacity: 0; }
+  .hero-video-layer { display: none; }
 }

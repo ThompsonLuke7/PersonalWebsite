@@ -91,7 +91,7 @@ export const siteContent = {
     portraitCaption: 'LUKE THOMPSON / CINCINNATI, OH',
     heading: "Hi, I'm Luke, a machine learning engineer and applied AI scientist.",
     description:
-      'A Master of Engineering in AI from the University of Cincinnati and The Ohio State Computer Science Enineering graduate with a Cognitive Science minor. Four years of co-op experience delivering production software, including a natural-language bank register AI feature built on .NET, Angular, and Agile CI/CD pipelines: the kind of stack enterprise teams actually run.',
+      'A Master of Engineering in AI from the University of Cincinnati and The Ohio State Computer Science Engineering graduate with a Cognitive Science minor. Four years of co-op experience delivering production software, including a natural-language bank register AI feature built on .NET, Angular, and Agile CI/CD pipelines: the kind of stack enterprise teams actually run.',
     skills: [
       { title: 'ML & AI', detail: 'PyTorch · scikit-learn · LangChain · Agents · LLMs · Gen AI' },
       { title: 'ENGINEERING', detail: 'Python · C# · .NET · JavaScript · FastAPI · SQL · Docker' },
