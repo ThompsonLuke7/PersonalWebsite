@@ -64,7 +64,7 @@ function RepoCard({ repo, index }: { repo: DisplayProject; index: number }) {
   )
 
   const className = 'card-lift group block border border-line bg-panel p-5 transition hover:-translate-y-1 hover:border-signal/70 hover:bg-[color-mix(in_srgb,var(--color-signal)_7%,var(--color-panel))]'
-  return repo.html_url ? <a href={repo.html_url} target="_blank" rel="noreferrer" className={className}>{content}</a> : <article className="card-lift border border-line bg-panel p-5">{content}</article>
+  return repo.html_url ? <a href={repo.html_url} target="_blank" rel="noreferrer" className={className} data-bot-surface>{content}</a> : <article className="card-lift border border-line bg-panel p-5" data-bot-surface>{content}</article>
 }
 
 function Header() {
@@ -153,11 +153,11 @@ function Hero({ heroContentRef, focusCardRef }: { heroContentRef: RefObject<HTML
 function SelectedWork({ workRef, projects, repoStatus }: { workRef: RefObject<HTMLElement | null>; projects: DisplayProject[]; repoStatus: RepoStatus }) {
   const { work } = siteContent
   return (
-    <section id="work" ref={workRef} className="relative border-y border-line bg-[color-mix(in_srgb,var(--color-night)_94%,var(--color-electric))]">
-      <RoamingBot variant="walker" containerRef={workRef} size={42} padding={20} startInSky />
+    <section id="work" ref={workRef} className="relative overflow-hidden border-y border-line bg-[color-mix(in_srgb,var(--color-night)_94%,var(--color-electric))]">
+      <RoamingBot color="red" containerRef={workRef} size={128} padding={24} />
       <div className="reveal mx-auto max-w-6xl px-6 py-20 lg:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div><p className="font-mono text-[10px] tracking-[.14em] text-signal">{work.eyebrow}</p><h2 className="mt-3 text-3xl font-bold tracking-[-.05em] sm:text-4xl">{work.heading}</h2></div>
+          <div><p className="font-mono text-[10px] tracking-[.14em] text-signal">{work.eyebrow}</p><h2 data-bot-surface className="mt-3 text-3xl font-bold tracking-[-.05em] sm:text-4xl">{work.heading}</h2></div>
           {GITHUB_USERNAME && <a href={`https://github.com/${GITHUB_USERNAME}`} className="font-mono text-[10px] tracking-[.1em] text-electric hover:text-signal">{work.viewAll}</a>}
         </div>
         <div className="grid gap-4 md:grid-cols-3">{projects.slice(0, 6).map((repo, index) => <RepoCard key={repo.id} repo={repo} index={index} />)}</div>
@@ -189,12 +189,12 @@ function AboutSection() {
 function ContactFooter({ footerRef, copied, copyEmail }: { footerRef: RefObject<HTMLElement | null>; copied: boolean; copyEmail: () => void }) {
   const { contact } = siteContent
   return (
-    <footer id="contact" ref={footerRef} className="relative border-t border-line bg-panel">
-      <RoamingBot variant="scanner" containerRef={footerRef} size={38} />
+    <footer id="contact" ref={footerRef} className="relative overflow-hidden border-t border-line bg-panel">
+      <RoamingBot color="blue" containerRef={footerRef} size={112} padding={20} />
       <div className="reveal mx-auto flex max-w-6xl flex-col justify-between gap-12 px-6 py-16 lg:flex-row lg:items-end lg:px-8">
-        <div><p className="font-mono text-[10px] tracking-[.14em] text-signal">{contact.eyebrow}</p><h2 className="mt-4 max-w-2xl text-4xl font-bold leading-[.98] tracking-[-.06em] sm:text-6xl">{contact.heading}</h2></div>
+        <div><p className="font-mono text-[10px] tracking-[.14em] text-signal">{contact.eyebrow}</p><h2 data-bot-surface className="mt-4 max-w-2xl text-4xl font-bold leading-[.98] tracking-[-.06em] sm:text-6xl">{contact.heading}</h2></div>
         <div className="flex flex-col gap-3">
-          <button onClick={copyEmail} className="bg-signal px-5 py-4 text-left font-mono text-[11px] font-medium tracking-[.08em] text-night hover:bg-cloud">{copied ? contact.emailCopied : contact.email} ↗</button>
+          <button onClick={copyEmail} data-bot-surface className="bg-signal px-5 py-4 text-left font-mono text-[11px] font-medium tracking-[.08em] text-night hover:bg-cloud">{copied ? contact.emailCopied : contact.email} ↗</button>
           <div className="flex gap-5 font-mono text-[10px] tracking-[.1em] text-cloud/60">{contact.links.map((link) => link.href === 'resume' ? <a key={link.label} href={resume} download="LukeThompson_Resume.pdf" className="hover:text-signal">{link.label}</a> : <a key={link.label} href={link.href} target="_blank" rel="noreferrer" className="hover:text-signal">{link.label}</a>)}</div>
         </div>
       </div>
