@@ -5,6 +5,8 @@ import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 // Set only by the cached-preview build, so HTML-to-Design can map bundle frames
 // back to source. The publish/deploy build never sets it → published sites don't
 // embed source.
@@ -24,6 +26,7 @@ export default defineConfig({
     figmaErrorOverlayReplay(),
     figmaReactRefreshBoundaryFallback(),
     figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
+    cloudflare(),
   ],
   resolve: {
     alias: {
