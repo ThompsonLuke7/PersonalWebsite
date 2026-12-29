@@ -17,3 +17,5 @@ dist/
 .DS_Store
 
 !.dev.vars.example
+
+ANTI_AI_WRITING_GUIDE.md

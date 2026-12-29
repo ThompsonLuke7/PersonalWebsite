@@ -38,6 +38,11 @@ export default function App() {
     return () => controller.abort()
   }, [])
 
+  // The browser looks for #work before React has rendered it.
+  useEffect(() => {
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   const projects = repos.length ? repos : featuredProjects.map(featuredToDisplayProject)
   const copyEmail = async () => {
     await navigator.clipboard?.writeText('Lukethompson2203@gmail.com')

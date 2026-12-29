@@ -42,6 +42,7 @@ export const siteContent = {
   nav: {
     name: 'LUKE THOMPSON',
     links: [
+      { label: 'ALL SITES', href: '/' },
       { label: 'WORK', href: '#work' },
       { label: 'ABOUT', href: '#about' },
       { label: 'CONTACT', href: '#contact' },

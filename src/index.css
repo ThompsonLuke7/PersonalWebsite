@@ -187,3 +187,10 @@ body { background: var(--color-night); color: var(--color-cloud); transition: ba
   .bot-anim .frame-b { opacity: 0; }
   .hero-video-layer { display: none; }
 }
+
+/* ---------- arriving from the domain selector: slide up over it ---------- */
+
+@keyframes sheet-up { from { transform: translateY(100%); } }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: sheet-up 240ms cubic-bezier(.2, .85, .25, 1) both; }

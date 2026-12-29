@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
+import { domains } from './src/content/domains'
+import { renderDomains } from './src/home/renderDomains'
 
 import { cloudflare } from "@cloudflare/vite-plugin";
 
@@ -18,10 +20,25 @@ export default defineConfig({
   build: {
     sourcemap: emitSourcemaps ? 'inline' : false,
     minify: !emitSourcemaps,
+    modulePreload: { polyfill: false },
+  },
+  // Two pages: the static domain selector at / and the React portfolio at /about-me.
+  environments: {
+    client: {
+      build: {
+        rollupOptions: {
+          input: {
+            home: path.resolve(__dirname, 'index.html'),
+            'about-me': path.resolve(__dirname, 'about-me.html'),
+          },
+        },
+      },
+    },
   },
   plugins: [
     react(),
     tailwindcss(),
+    homeDomains(),
     figmaSiteConfiguration(siteConfiguration),
     figmaErrorOverlayReplay(),
     figmaReactRefreshBoundaryFallback(),
@@ -44,6 +61,24 @@ export default defineConfig({
     port: parseInt(process.env.PORT || '8443'),
   },
 })
+
+/** Writes src/content/domains.ts into the home page as static HTML. */
+function homeDomains(): Plugin {
+  return {
+    name: 'home-domains',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) =>
+        html.replace(
+          '<!-- home:domains -->',
+          () => `<ul class="deck" style="--n:${domains.length}">
+${renderDomains(domains).replace('class="plate"', 'class="plate is-open"')}
+<li class="bot" role="presentation"><span class="bot-x"><img src="/src/home/bot-walk.webp" alt="" width="1376" height="216" loading="lazy" /></span></li>
+</ul>`,
+        ),
+    },
+  }
+}
 
 type FigmaSiteConfiguration = {
   title?: string

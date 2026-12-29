@@ -71,7 +71,7 @@ function Header() {
   const { nav } = siteContent
   return (
     <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 lg:px-8">
-      <a href="#top" className="flex items-center gap-3 text-base font-semibold tracking-[-.04em]">
+      <a href="/" aria-label="Luke Thompson, all sites" className="flex items-center gap-3 text-base font-semibold tracking-[-.04em]">
         <span className="grid h-9 w-9 place-items-center border border-signal text-signal text-sm">LT</span>
         {nav.name}
       </a>

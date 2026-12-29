@@ -1,0 +1,115 @@
+@font-face { font-family: 'Archivo Heavy'; font-weight: 800; font-display: swap; src: url('./archivo-heavy.woff2') format('woff2'); }
+@font-face { font-family: 'Archivo Text'; font-weight: 500 700; font-display: swap; src: url('./archivo-text.woff2') format('woff2'); }
+
+:root {
+  --bar: 56px;
+  --gutter: clamp(20px, 4vw, 72px);
+  --move: 240ms;
+  /* Leaves fast, lands firm, never bounces: weight without waiting. */
+  --ease: cubic-bezier(.2, .85, .25, 1);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, ul { margin: 0; padding: 0; }
+body { background: #070b14; color: #e9efff; font: 500 1rem/1.45 'Archivo Text', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+
+.bar { height: var(--bar); padding-inline: var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.bar h1 { font: 800 1.0625rem/1 'Archivo Heavy', 'Arial Black', sans-serif; letter-spacing: -.01em; }
+.bar p { margin: 0; font-size: .875rem; color: #a9b4cc; }
+.keys { display: none; }
+
+.deck { list-style: none; }
+.plate { background: var(--paint); color: var(--ink); }
+.plate a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.plate a:focus-visible { outline: 4px solid var(--accent); outline-offset: -10px; }
+.name { font: 800 1em/1 'Archivo Heavy', 'Arial Black', sans-serif; letter-spacing: -.045em; color: var(--accent); white-space: nowrap; }
+.address { font-weight: 600; }
+.gate { font-weight: 600; }
+.bot { display: none; }
+
+/* ---------- touch, narrow and short screens: everything visible, one tap ---------- */
+
+.deck { min-height: calc(100dvh - var(--bar)); display: flex; flex-direction: column; }
+.plate { flex: 1 0 auto; display: flex; }
+.plate a { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 22px var(--gutter); }
+.name { font-size: min(13.5vw, 72px); }
+.address { font-size: .9375rem; }
+.body { max-width: 44ch; text-wrap: pretty; }
+.action { display: none; }
+.go:not(:has(.gate)) { display: none; }
+.go { display: block; margin-top: 4px; }
+.plate a:active { background: color-mix(in srgb, var(--ink) 10%, var(--paint)); }
+
+/* ---------- pointer screens: sliding plates ---------- */
+
+@media (hover: hover) and (min-width: 800px) and (min-height: 560px) {
+  body { overflow: hidden; }
+  .keys { display: block; }
+
+  .deck {
+    --o: 0;
+    --shut: calc(48dvh / var(--n));
+    --type: min(10.5vw, 21dvh);
+    --deck: calc(100dvh - var(--bar));
+    --open: calc(var(--deck) - (var(--n) - 1) * var(--shut));
+    --pad: calc((var(--shut) - .42 * var(--type)) / 2);
+    position: relative; display: block; height: var(--deck); min-height: 0; overflow: clip;
+  }
+
+  /* Plates overlap. Opening one only slides the plates below it, so nothing
+     is laid out or repainted while they move. */
+  .plate {
+    position: absolute; inset: 0 0 auto; display: block; height: var(--open);
+    transform: translateY(calc(var(--i) * var(--shut) + clamp(0, var(--i) - var(--o), 1) * (var(--open) - var(--shut))));
+    transition: transform var(--move) var(--ease);
+    will-change: transform;
+    box-shadow: 0 -14px 28px -10px rgb(0 0 0 / .38), inset 0 1px rgb(255 255 255 / .28);
+  }
+  .plate a { position: absolute; inset: 0; display: block; padding: 0; }
+  .plate a:active { background: none; }
+
+  .name {
+    margin-left: -.03em;
+    position: absolute; left: var(--gutter); top: var(--pad); font-size: var(--type);
+    transform: scale(.42); transform-origin: 0 0; transition: transform var(--move) var(--ease);
+  }
+  .is-open .name { transform: none; }
+
+  .address { position: absolute; right: var(--gutter); top: calc(var(--shut) / 2); transform: translateY(-50%); font-size: clamp(1rem, 1.25vw, 1.375rem); }
+
+  .body {
+    position: absolute; left: var(--gutter); right: calc(var(--gutter) + 30vw);
+    top: calc(var(--pad) + 1.12 * var(--type)); bottom: clamp(20px, 4dvh, 44px);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px; max-width: none;
+  }
+  .description { max-width: 40ch; font-size: clamp(1.0625rem, min(1.6vw, 2.9dvh), 1.75rem); line-height: 1.35; text-wrap: pretty; }
+  .go, .go:not(:has(.gate)) { display: flex; align-items: center; gap: 20px; margin: 0; }
+  .action { display: block; padding: 14px 22px; background: var(--ink); color: var(--paint); font-weight: 700; transition: transform 90ms ease-out; }
+  .plate a:active .action { transform: scale(.96); }
+
+  /* The robot stands on the edge under the open plate and steps with it. */
+  .bot {
+    --h: min(26dvh, 216px);
+    display: block; position: absolute; z-index: 1; top: 0; right: calc(var(--gutter) + 2vw); pointer-events: none;
+    height: var(--h); width: calc(var(--h) * 172 / 216);
+    transform: translateY(calc(var(--o) * var(--shut) + var(--open) - var(--h)));
+    transition: transform var(--move) var(--ease);
+  }
+  .bot-x { display: block; height: 100%; overflow: clip; translate: calc(var(--o) * -5vw); transform: scaleX(var(--face, 1)); transition: translate 420ms var(--ease); }
+  .bot img { display: block; height: 100%; width: 800%; max-width: none; }
+
+  /* Keyboard moves are instant. */
+  .deck.is-instant :is(.plate, .name, .bot, .bot-x) { transition: none; }
+}
+
+/* ---------- to and from /about-me ---------- */
+
+@keyframes sheet-down { to { transform: translateY(100%); } }
+::view-transition-image-pair(root) { isolation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; animation: sheet-down 240ms cubic-bezier(.4, 0, .8, .4) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .deck :is(.plate, .name, .bot, .bot-x, .action) { transition: none !important; }
+}
