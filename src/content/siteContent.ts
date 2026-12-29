@@ -1,122 +1,75 @@
-export type FeaturedProject = {
-  name: string
-  category: string
-  description: string
-  stack: string[]
-}
+export type Proof = { title: string; detail: string; link?: { label: string; href: string } }
+export type Offer = { title: string; promise: string; proof: Proof[] }
 
-export const GITHUB_USERNAME = 'ThompsonLuke7'
-
-// Put project/repository names here in the order they should appear.
-// Repositories not listed here keep their GitHub update order after these.
-export const PROJECT_ORDER = ['CynolycusBot', 'OCR']
-
-// Add repo names here to hide them from the projects grid.
-export const EXCLUDED_REPOS = new Set(['ThompsonLuke7'])
-
-export const featuredProjects: FeaturedProject[] = [
+const offers: Offer[] = [
   {
-    name: 'AI Trading System',
-    category: 'MACHINE LEARNING',
-    description:
-      'Multi-model ML trading platform running live on a paper account, spanning intraday, swing, and HTF strategies. 500+ modules, 120K+ lines. XGBoost and LightGBM trained on a 14.8M-row matrix, an NLP catalyst engine over 140K+ news and SEC filings, HDBSCAN theme discovery, Sharpe around 1.4 to 1.6.',
-    stack: ['Python', 'PyTorch', 'XGBoost', 'LightGBM', 'FinBERT', 'HDBSCAN'],
+    title: 'Applied AI engineering',
+    promise: 'I can take an AI feature from an idea to something customers use.',
+    proof: [
+      {
+        title: 'An AI feature for bank registers',
+        detail:
+          'At London Computer Systems I engineered Orion bank register analysis for RM Express. Customers ask about their register in plain language and get a written report on unusual transactions, possible fraud and inconsistent memos.',
+      },
+      {
+        title: 'A trading platform running live',
+        detail:
+          'My MEng capstone trades on a live paper account. It covers nightly data pipelines, GPU training and several models working together, in more than 500 modules.',
+      },
+      {
+        title: 'A language pipeline over 140,000 records',
+        detail:
+          'It embeds news, SEC filings and options flow with BGE and FinBERT, clusters them, and uses an LLM to name the market themes it finds.',
+      },
+    ],
   },
   {
-    name: 'Orion Bank Register AI',
-    category: 'NLP / PRODUCT',
-    description:
-      'Customer-facing AI feature shipped in production: natural-language and prompt-chip querying of bank registers, generating summary reports for unusual transactions, potential fraud, and memo inconsistencies. Built on .NET with CI/CD and Agile delivery.',
-    stack: ['C#', '.NET', 'LLMs', 'Azure DevOps'],
-  },
-  {
-    name: 'Deep Learning Portfolio',
-    category: 'DEEP LEARNING',
-    description:
-      'PyTorch research portfolio spanning CNN benchmarks on Caltech-101, AlexNet transfer learning, 1D CNNs for 11-class multivariate sensor classification with inverse-frequency weighting, RNN/LSTM models, and convolutional autoencoders built from scratch.',
-    stack: ['PyTorch', 'Python', 'NumPy', 'Pandas'],
+    title: 'Machine learning research',
+    promise: 'I can design a fair test, and I report the answer even when it is no.',
+    proof: [
+      {
+        title: 'Does P/E matter?',
+        detail:
+          'A published study of 75 years of US stock data and 37,398 earnings releases. Low P/E beat high P/E from 1963 to 2006, but not since 2007.',
+        link: { label: 'Read the paper', href: 'https://research.cynolycus.net/paper/does-pe-matter' },
+      },
+      {
+        title: 'Models checked against look-ahead bias',
+        detail:
+          'I validated XGBoost and LightGBM models walk-forward on 14.8 million rows and 124 features, across about 1,100 stocks. The backtested Sharpe ratio was roughly 1.4 to 1.6.',
+      },
+      {
+        title: 'Deep learning in PyTorch',
+        detail:
+          'I benchmarked CNNs on Caltech-101, transferred AlexNet from CIFAR-10 to CIFAR-100, and classified 11 classes of imbalanced sensor data with a 1D CNN.',
+      },
+    ],
   },
 ]
 
+// Everything on /about-me comes from this file.
 export const siteContent = {
-  nav: {
-    name: 'LUKE THOMPSON',
-    links: [
-      { label: 'ALL SITES', href: '/' },
-      { label: 'WORK', href: '#work' },
-      { label: 'ABOUT', href: '#about' },
-      { label: 'CONTACT', href: '#contact' },
-    ],
-    resumeLabel: 'RESUME ↓',
-  },
-  hero: {
-    availability: 'AVAILABLE FOR OPPORTUNITIES',
-    headingLead: 'Knowledge is',
-    headingAccent: 'Power',
-    description: {
-      beforeInformation: "A new resource has been discovered; today's success is determined by access to ",
-      information: 'information',
-      betweenHighlights: ', the spread of which was accelerated by the likes of the printing press, the internet, and now ',
-      llms: 'LLMs',
-      afterLlms: '.',
-    },
-    viewProjects: 'VIEW PROJECTS ↓',
-    github: 'GITHUB',
-    resume: 'RESUME ↓',
-    screenReaderDescription: 'Luke Thompson, machine learning engineer and software developer.',
-  },
-  focus: {
-    label: 'CURRENT FOCUS',
-    items: [
-      { title: 'AI Trading Platform', description: 'MEng capstone. Demo coming soon!' },
-      {
-        title: 'MEng in Artificial Intelligence',
-        description:
-          'University of Cincinnati, focused on reinforcement learning, deep learning, and ML systems. GPA 3.81.',
-      },
-    ],
-    location: 'CINCINNATI, OH',
-    availability: 'REMOTE READY',
-  },
-  work: {
-    eyebrow: '01 / SELECTED WORK',
-    heading: 'Recent builds',
-    viewAll: 'VIEW ALL ON GITHUB ↗',
-    syncing: 'SYNCING GITHUB REPOSITORIES…',
-    unavailable: 'GITHUB SYNC UNAVAILABLE. SHOWING FEATURED PROJECTS.',
-    noUsername: 'GITHUB SYNC READY. ADD A USERNAME TO DISPLAY LIVE PUBLIC REPOSITORIES.',
-  },
-  about: {
-    eyebrow: '02 / ABOUT',
-    portraitAlt: 'Luke Thompson',
-    portraitCaption: 'LUKE THOMPSON / CINCINNATI, OH',
-    heading: "Hi, I'm Luke, a machine learning engineer and applied AI scientist.",
-    description:
-      'A Master of Engineering in AI from the University of Cincinnati and The Ohio State Computer Science Engineering graduate with a Cognitive Science minor. Four years of co-op experience delivering production software, including a natural-language bank register AI feature built on .NET, Angular, and Agile CI/CD pipelines: the kind of stack enterprise teams actually run.',
-    skills: [
-      { title: 'ML & AI', detail: 'PyTorch · scikit-learn · LangChain · Agents · LLMs · Gen AI' },
-      { title: 'ENGINEERING', detail: 'Python · C# · .NET · JavaScript · FastAPI · SQL · Docker' },
-      { title: 'SYSTEMS', detail: 'MySQL · Google Cloud Platform · Git · CI/CD · API Design · Time-Series · NLP' },
-    ],
-  },
-  contact: {
-    eyebrow: '03 / CONTACT',
-    heading: 'Ready to build something that matters?',
-    email: 'LUKETHOMPSON2203@GMAIL.COM',
-    emailCopied: 'EMAIL COPIED',
-    links: [
-      { label: 'LINKEDIN ↗', href: 'https://www.linkedin.com/in/thompsonluke7' },
-      { label: 'GITHUB ↗', href: `https://github.com/${GITHUB_USERNAME}` },
-      { label: 'RESUME ↓', href: 'resume' },
-    ],
-  },
-} as const
-
-export function sortByProjectOrder<T extends { name: string }>(projects: T[]) {
-  const order = new Map(PROJECT_ORDER.map((name, index) => [name.toLowerCase(), index]))
-  return [...projects].sort((a, b) => {
-    const aIndex = order.get(a.name.toLowerCase()) ?? Number.MAX_SAFE_INTEGER
-    const bIndex = order.get(b.name.toLowerCase()) ?? Number.MAX_SAFE_INTEGER
-    return aIndex - bIndex
-  })
+  name: 'Luke Thompson',
+  headline: 'I train machine learning models, test them hard, and ship them in software people use.',
+  summary:
+    "I'm a machine learning engineer in Cincinnati with a master's in AI. I'm looking for a role in applied AI engineering or machine learning research, local or remote.",
+  email: 'Lukethompson2203@gmail.com',
+  links: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/thompsonluke7' },
+    { label: 'GitHub', href: 'https://github.com/ThompsonLuke7' },
+  ],
+  offers,
+  skills: [
+    { title: 'Modeling', detail: 'PyTorch, scikit-learn, XGBoost, LightGBM, reinforcement learning (PPO), time series, ensembles' },
+    { title: 'Language and LLMs', detail: 'LLM features, agents, LangChain, Hugging Face, embeddings, FinBERT, clustering' },
+    { title: 'Software', detail: 'Python, C#, .NET, Java, JavaScript, Angular, FastAPI' },
+    { title: 'Data and delivery', detail: 'SQL, MySQL, Supabase, Docker, Google Cloud, Git, Azure DevOps, CI/CD' },
+  ],
+  background: [
+    { when: '2023 to 2026', title: 'London Computer Systems', detail: 'Software co-op, API team and dev tools' },
+    { when: '2026', title: 'University of Cincinnati', detail: 'Master of Engineering, Artificial Intelligence. GPA 3.81' },
+    { when: '2025', title: 'The Ohio State University', detail: 'B.S. Computer Science Engineering, minor in Cognitive Science' },
+    { when: 'Also', title: 'Boxing captain and coach', detail: 'OSU and UC boxing clubs. Eagle Scout, 2019' },
+  ],
+  contact: 'Hiring for applied AI or ML research?',
 }

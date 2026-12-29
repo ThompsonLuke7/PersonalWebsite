@@ -22,9 +22,9 @@ export default function ThemeToggle() {
       onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="grid h-9 w-9 shrink-0 place-items-center border border-line text-cloud/70 transition hover:border-signal hover:text-signal"
+      className="grid h-9 w-9 shrink-0 place-items-center border border-line text-muted hover:border-signal hover:text-signal"
     >
-      <svg viewBox="0 0 24 24" className="theme-toggle-icon h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
         {theme === 'dark' ? (
           <>
             <circle cx="12" cy="12" r="4.4" />
