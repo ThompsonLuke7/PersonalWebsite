@@ -12,6 +12,16 @@ const specialties: Specialty[] = [
           "I engineered this feature for RM Express at London Computer Systems. A customer asks about their bank register in plain language, or picks a ready-made prompt, and gets a report on unusual transactions, possible fraud or memos that don't match. Without it, someone reads through the transactions by hand.",
       },
       {
+        title: 'Building with AI agents',
+        detail:
+          'I develop with coding agents such as Claude Code and Codex, and give them written project rules and tests to run. I also built an MCP server with 20 tools, so an agent can write storyboards for my AI video app and the changes show up live in the editor.',
+      },
+      {
+        title: 'RAG assistant',
+        detail:
+          "A class project using Gemini and sentence embeddings. It cites the source behind each answer, and if nothing in its knowledge base is close enough, it says so. In a related exercise on 24 short documents, I tuned chunk size and the similarity cutoff to 94% recall in the top three results, with every off-topic query turned away.",
+      },
+      {
         title: 'Receipt extraction',
         detail:
           'EasyOCR reads the receipt and an LLM turns the text into typed JSON. I score the two steps separately, because a wrong total can come from a misread digit or from the model. On ten test receipts, a baseline with no LLM got six totals right and found no line items. That is the bar the LLM has to beat.',
@@ -40,9 +50,14 @@ const specialties: Specialty[] = [
           "XGBoost and LightGBM, trained on 14.8 million rows and 124 features across about 1,100 stocks. Validation is walk-forward, so each model is scored only on dates after its training data. The backtested Sharpe ratio is about 1.4 to 1.6. A backtest isn't proof, and the system now runs on a live paper account.",
       },
       {
-        title: 'Neural networks in PyTorch',
+        title: 'Sensor classification in PyTorch',
         detail:
-          "I've trained RNNs, LSTMs and convolutional autoencoders from scratch, compared CNNs on Caltech-101, and moved AlexNet from CIFAR-10 to CIFAR-100. For an imbalanced set of sensor readings with 11 classes, I built a 1D CNN and weighted the rare classes more heavily.",
+          "Eight sensors, 11 classes, and very uneven data: one class had over 14,000 examples and four had fewer than 1,000. I weighted the loss so a model couldn't win by guessing the big class. A CNN, an LSTM and a pretrained autoencoder all scored between 94.2% and 94.9% on 4,500 test samples.",
+      },
+      {
+        title: 'CLIP on clothing photos',
+        detail:
+          "Given only the class names, CLIP labelled 45% of the Fashion-MNIST test images correctly. A logistic regression trained on CLIP's image features reached 89%. I've also compared CNNs on Caltech-101 and moved AlexNet from CIFAR-10 to CIFAR-100.",
       },
     ],
   },
@@ -61,8 +76,9 @@ export const siteContent = {
   ],
   specialties,
   skills: [
-    { title: 'Language models', detail: 'LLM features, agents, LangChain, Hugging Face, structured output, embeddings, clustering' },
-    { title: 'Models', detail: 'PyTorch, scikit-learn, XGBoost, LightGBM, CNNs, LSTMs, autoencoders, ensembles, reinforcement learning (PPO)' },
+    { title: 'Language models', detail: 'RAG, semantic search, embeddings, structured output, agents, LangChain, Hugging Face, Gemini' },
+    { title: 'Agentic development', detail: 'Claude Code, Codex, MCP servers, written project rules for agents' },
+    { title: 'Models', detail: 'PyTorch, scikit-learn, XGBoost, LightGBM, CNNs, LSTMs, autoencoders, CLIP, clustering, ensembles, reinforcement learning (PPO)' },
     { title: 'Testing', detail: 'Walk-forward validation, look-ahead and survivorship checks, block bootstrap, rank correlation' },
     { title: 'Software and data', detail: 'Python, C#, .NET, Java, JavaScript, Angular, FastAPI, SQL, Supabase, Docker, Google Cloud, Azure DevOps' },
   ],
