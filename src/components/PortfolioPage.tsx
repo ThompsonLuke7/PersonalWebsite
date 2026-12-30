@@ -29,9 +29,9 @@ function Intro() {
         <p className="mt-8 max-w-[30ch] text-pretty text-2xl font-semibold leading-tight sm:text-3xl">{content.headline}</p>
         <p className="mt-5 max-w-[58ch] text-pretty text-lg text-muted">{content.summary}</p>
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a href={resume} download="LukeThompson_Resume.pdf" className="press bg-cloud px-6 py-3.5 font-bold text-night">Download resume</a>
-          <a href={`mailto:${content.email}`} className={textLink}>Email me</a>
           {content.links.map((link) => <a key={link.label} href={link.href} className={textLink}>{link.label}</a>)}
+          <a href={`mailto:${content.email}`} className={textLink}>Email</a>
+          <a href={resume} download="LukeThompson_Resume.pdf" className={textLink}>Resume</a>
         </div>
       </div>
       <img src={portrait} alt="Luke Thompson" width={800} height={960} fetchPriority="high" className="w-full max-w-64 md:max-w-none" />
@@ -39,16 +39,16 @@ function Intro() {
   )
 }
 
-function Offers() {
+function Specialties() {
   return (
     <section id="work" className="bg-panel">
       <div className={`${wrap} grid gap-x-16 gap-y-20 py-20 md:grid-cols-2 md:py-28`}>
-        {content.offers.map((offer) => (
-          <div key={offer.title}>
-            <h2 className={heading}>{offer.title}</h2>
-            <p className="mt-5 max-w-[34ch] text-pretty text-xl font-semibold leading-snug text-signal">{offer.promise}</p>
+        {content.specialties.map((specialty) => (
+          <div key={specialty.title}>
+            <h2 className={heading}>{specialty.title}</h2>
+            <p className="mt-5 max-w-[34ch] text-pretty text-xl font-semibold leading-snug text-signal">{specialty.summary}</p>
             <ul className="mt-10 space-y-8">
-              {offer.proof.map((item) => (
+              {specialty.projects.map((item) => (
                 <li key={item.title}>
                   <h3 className="text-lg font-bold leading-snug">{item.title}</h3>
                   <p className="mt-1.5 max-w-[56ch] text-pretty text-muted">{item.detail}</p>
@@ -114,7 +114,6 @@ function Contact() {
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a href={`mailto:${content.email}`} className="press bg-night px-4 sm:px-6 py-3.5 font-bold text-cloud">{content.email}</a>
           <button type="button" onClick={copyEmail} className={`${underlined} cursor-pointer`}><span aria-live="polite">{copied ? 'Copied' : 'Copy address'}</span></button>
-          <a href={resume} download="LukeThompson_Resume.pdf" className={underlined}>Download resume</a>
         </div>
       </div>
     </footer>
@@ -127,7 +126,7 @@ export default function PortfolioPage() {
       <Header />
       <main>
         <Intro />
-        <Offers />
+        <Specialties />
         <Background />
       </main>
       <Contact />

@@ -1,47 +1,48 @@
-export type Proof = { title: string; detail: string; link?: { label: string; href: string } }
-export type Offer = { title: string; promise: string; proof: Proof[] }
+export type Project = { title: string; detail: string; link?: { label: string; href: string } }
+export type Specialty = { title: string; summary: string; projects: Project[] }
 
-const offers: Offer[] = [
+const specialties: Specialty[] = [
   {
-    title: 'Applied AI engineering',
-    promise: 'I can take an AI feature from an idea to something customers use.',
-    proof: [
+    title: 'Applied AI',
+    summary: 'Putting language models inside working software, and checking what they get wrong.',
+    projects: [
       {
-        title: 'An AI feature for bank registers',
+        title: 'Orion bank register analysis',
         detail:
-          'At London Computer Systems I engineered Orion bank register analysis for RM Express. Customers ask about their register in plain language and get a written report on unusual transactions, possible fraud and inconsistent memos.',
+          "I engineered this feature for RM Express at London Computer Systems. A customer asks about their bank register in plain language, or picks a ready-made prompt, and gets a report on unusual transactions, possible fraud or memos that don't match. Without it, someone reads through the transactions by hand.",
       },
       {
-        title: 'A trading platform running live',
+        title: 'Receipt extraction',
         detail:
-          'My MEng capstone trades on a live paper account. It covers nightly data pipelines, GPU training and several models working together, in more than 500 modules.',
+          'EasyOCR reads the receipt and an LLM turns the text into typed JSON. I score the two steps separately, because a wrong total can come from a misread digit or from the model. On ten test receipts, a baseline with no LLM got six totals right and found no line items. That is the bar the LLM has to beat.',
+        link: { label: 'See the code', href: 'https://github.com/ThompsonLuke7/Optical-Character-Recognition' },
       },
       {
-        title: 'A language pipeline over 140,000 records',
+        title: 'News and filings engine',
         detail:
-          'It embeds news, SEC filings and options flow with BGE and FinBERT, clusters them, and uses an LLM to name the market themes it finds.',
+          'This part of my trading system embeds more than 140,000 news stories, SEC filings and options-flow records with BGE and FinBERT. KMeans and HDBSCAN group them, a classifier ranks stocks by event-driven upside, and an LLM names the market themes.',
       },
     ],
   },
   {
-    title: 'Machine learning research',
-    promise: 'I can design a fair test, and I report the answer even when it is no.',
-    proof: [
+    title: 'Machine learning',
+    summary: "Finding out whether a signal is real, on market data where most of them aren't.",
+    projects: [
       {
         title: 'Does P/E matter?',
         detail:
-          'A published study of 75 years of US stock data and 37,398 earnings releases. Low P/E beat high P/E from 1963 to 2006, but not since 2007.',
+          "From 1963 to 2006, the cheapest tenth of US stocks by P/E beat the most expensive tenth. Since 2007 it hasn't. I set the hypotheses and verdict rules before the first run, then tested 75 years of returns and 37,398 earnings releases. For big companies, it would take about 50 years of data to be sure either way.",
         link: { label: 'Read the paper', href: 'https://research.cynolycus.net/paper/does-pe-matter' },
       },
       {
-        title: 'Models checked against look-ahead bias',
+        title: 'Swing trading models',
         detail:
-          'I validated XGBoost and LightGBM models walk-forward on 14.8 million rows and 124 features, across about 1,100 stocks. The backtested Sharpe ratio was roughly 1.4 to 1.6.',
+          "XGBoost and LightGBM, trained on 14.8 million rows and 124 features across about 1,100 stocks. Validation is walk-forward, so each model is scored only on dates after its training data. The backtested Sharpe ratio is about 1.4 to 1.6. A backtest isn't proof, and the system now runs on a live paper account.",
       },
       {
-        title: 'Deep learning in PyTorch',
+        title: 'Neural networks in PyTorch',
         detail:
-          'I benchmarked CNNs on Caltech-101, transferred AlexNet from CIFAR-10 to CIFAR-100, and classified 11 classes of imbalanced sensor data with a 1D CNN.',
+          "I've trained RNNs, LSTMs and convolutional autoencoders from scratch, compared CNNs on Caltech-101, and moved AlexNet from CIFAR-10 to CIFAR-100. For an imbalanced set of sensor readings with 11 classes, I built a 1D CNN and weighted the rare classes more heavily.",
       },
     ],
   },
@@ -50,26 +51,26 @@ const offers: Offer[] = [
 // Everything on /about-me comes from this file.
 export const siteContent = {
   name: 'Luke Thompson',
-  headline: 'I train machine learning models, test them hard, and ship them in software people use.',
+  headline: 'I build AI features and test machine learning models, mostly on language and market data.',
   summary:
-    "I'm a machine learning engineer in Cincinnati with a master's in AI. I'm looking for a role in applied AI engineering or machine learning research, local or remote.",
+    "I have a master's in AI from the University of Cincinnati and a computer science degree from Ohio State. My biggest project is a trading system, where one small data leak can make a bad model look great.",
   email: 'Lukethompson2203@gmail.com',
   links: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/thompsonluke7' },
     { label: 'GitHub', href: 'https://github.com/ThompsonLuke7' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/thompsonluke7' },
   ],
-  offers,
+  specialties,
   skills: [
-    { title: 'Modeling', detail: 'PyTorch, scikit-learn, XGBoost, LightGBM, reinforcement learning (PPO), time series, ensembles' },
-    { title: 'Language and LLMs', detail: 'LLM features, agents, LangChain, Hugging Face, embeddings, FinBERT, clustering' },
-    { title: 'Software', detail: 'Python, C#, .NET, Java, JavaScript, Angular, FastAPI' },
-    { title: 'Data and delivery', detail: 'SQL, MySQL, Supabase, Docker, Google Cloud, Git, Azure DevOps, CI/CD' },
+    { title: 'Language models', detail: 'LLM features, agents, LangChain, Hugging Face, structured output, embeddings, clustering' },
+    { title: 'Models', detail: 'PyTorch, scikit-learn, XGBoost, LightGBM, CNNs, LSTMs, autoencoders, ensembles, reinforcement learning (PPO)' },
+    { title: 'Testing', detail: 'Walk-forward validation, look-ahead and survivorship checks, block bootstrap, rank correlation' },
+    { title: 'Software and data', detail: 'Python, C#, .NET, Java, JavaScript, Angular, FastAPI, SQL, Supabase, Docker, Google Cloud, Azure DevOps' },
   ],
   background: [
     { when: '2023 to 2026', title: 'London Computer Systems', detail: 'Software co-op, API team and dev tools' },
-    { when: '2026', title: 'University of Cincinnati', detail: 'Master of Engineering, Artificial Intelligence. GPA 3.81' },
+    { when: '2026', title: 'University of Cincinnati', detail: 'Master of Engineering, Artificial Intelligence' },
     { when: '2025', title: 'The Ohio State University', detail: 'B.S. Computer Science Engineering, minor in Cognitive Science' },
     { when: 'Also', title: 'Boxing captain and coach', detail: 'OSU and UC boxing clubs. Eagle Scout, 2019' },
   ],
-  contact: 'Hiring for applied AI or ML research?',
+  contact: 'Ask me about any of it.',
 }
