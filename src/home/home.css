@@ -113,3 +113,13 @@ body { background: #070b14; color: #e9efff; font: 500 1rem/1.45 'Archivo Text', 
 @media (prefers-reduced-motion: reduce) {
   .deck :is(.plate, .name, .bot, .bot-x, .action) { transition: none !important; }
 }
+
+/* Read by screen readers only. */
+.new-tab {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

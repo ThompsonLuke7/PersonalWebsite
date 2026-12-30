@@ -8,13 +8,15 @@ export function renderDomains(domains: Domain[]): string {
   return domains
     .map((domain, index) => {
       const style = `--i:${index};--paint:${domain.paint};--ink:${domain.ink};--accent:${domain.accent}`
+      // Subdomains open in a new tab. Pages on this site, such as /about-me, don't.
+      const newTab = !domain.href.startsWith('/')
       return `<li class="plate" style="${escapeHtml(style)}">
-  <a href="${escapeHtml(domain.href)}">
+  <a href="${escapeHtml(domain.href)}"${newTab ? ' target="_blank" rel="noopener"' : ''}>
     <span class="name">${escapeHtml(domain.name)}</span>
     <span class="address">${escapeHtml(domain.address)}</span>
     <span class="body">
       <span class="description">${escapeHtml(domain.description)}</span>
-      <span class="go"><span class="action">${escapeHtml(domain.action)}</span>${domain.signIn ? '<span class="gate">Sign-in required</span>' : ''}</span>
+      <span class="go"><span class="action">${escapeHtml(domain.action)}</span>${domain.signIn ? '<span class="gate">Sign-in required</span>' : ''}${newTab ? '<span class="new-tab">Opens in a new tab</span>' : ''}</span>
     </span>
   </a>
 </li>`
